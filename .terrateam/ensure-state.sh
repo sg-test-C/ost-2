@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 
-run_id=merge_releases_the_hold-0772f1-0
+run_id=pull_request_applies_its_own_fix-097f10-0
 
 set -e
 set -u
