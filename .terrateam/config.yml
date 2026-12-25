@@ -1,8 +1,7 @@
 access_control:
+  ci_config_update: []
   enabled: true
-  policies:
-  - plan:
-    - repo:write
-    tag_query: ''
 engine:
   name: tofu
+indexer:
+  enabled: true
