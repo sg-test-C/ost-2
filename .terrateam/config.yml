@@ -1,2 +1,31 @@
 engine:
   name: tofu
+tags:
+  branch:
+    main: main
+    test: ^test/%d+%-%d+%-%d+%-%d+%-%d+$
+workflows:
+- apply:
+  - type: init
+  - type: apply
+  plan:
+  - type: init
+  - type: plan
+  tag_query: branch:test
+# A tripwire: the branch tag must send every dirspace to the entry above, thus a run that lands here
+# fails.  The steps after the failing [run] never execute, but they must be in the lists -- a [plan]
+# list with no [plan] step, or an [apply] list with no [apply] step, makes the whole repo config
+# invalid, and then the test gets a config error instead of the plan and apply it waits for.
+- apply:
+  - cmd:
+    - 'false'
+    type: run
+  - type: init
+  - type: apply
+  plan:
+  - cmd:
+    - 'false'
+    type: run
+  - type: init
+  - type: plan
+  tag_query: ''
