@@ -1,5 +1,0 @@
-engine:
-  name: tofu
-when_modified:
-  prechecks:
-    - user: ['!terrateam-test-user02']
