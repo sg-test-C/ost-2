@@ -1,6 +1,6 @@
 drift:
-  enabled: true
+  enabled: false
+  reconcile: true
   schedule: hourly
-  tag_query: dir:tf
 engine:
   name: tofu
